@@ -121,9 +121,8 @@ function head(cssHref, title, canonicalPath = '/blog/', description = BLOG_DESC,
 <header class="site-nav" id="siteNav">
     <a class="brand" href="/">CYY<span class="brand-dot">.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="页面导航">
-        <a class="nav-link active" href="/blog/">博客</a>
         <a class="nav-link" href="/about/">关于我</a>
-        <a class="nav-link" href="/">主页</a>
+        <a class="nav-link active" href="/blog/">博客</a>
     </nav>
     <div class="nav-actions">
         <a class="nav-icon" href="https://github.com/CYY24612" aria-label="GitHub" target="_blank" rel="noopener noreferrer">

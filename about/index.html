@@ -38,9 +38,8 @@
 <header class="site-nav" id="siteNav">
     <a class="brand" href="/">CYY<span class="brand-dot">.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="页面导航">
-        <a class="nav-link" href="/blog/">博客</a>
         <a class="nav-link active" href="/about/">关于我</a>
-        <a class="nav-link" href="/">主页</a>
+        <a class="nav-link" href="/blog/">博客</a>
     </nav>
     <div class="nav-actions">
         <a class="nav-icon" href="https://github.com/CYY24612" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -77,7 +76,7 @@
                     <h1 class="intro-name">CYY</h1>
                     <p class="hero-role">嵌入式软件工程师 · 软硬件协同设计 · 高性能通信系统</p>
                     <p class="hero-desc">构建高可靠、可扩展的智能系统，拥有从硬件底层到应用层的全栈视野，热衷解决复杂系统问题。</p>
-                    <p class="hero-focus">🎯 <strong>当前聚焦</strong>：嵌入式高性能通信（PCIe/DMA）与可维护的 C/C++ 架构——见<a href="/blog/">技术博客</a>。</p>
+                    <p class="hero-focus">🎯 <strong>当前聚焦</strong>：测控软件（振动 · 声学 · 动平衡）的 C++/Qt 上位机 · 自造系统（CPU / coding agent）——见<a href="/blog/">技术博客</a>。</p>
                 </div>
                 <div class="intro-aside">
                     <div class="hero-avatar">
@@ -115,8 +114,30 @@
                         <div class="timeline-dot" aria-hidden="true"></div>
                         <div class="timeline-card">
                             <div class="timeline-meta">
-                                <time class="timeline-date">2024.06 – 至今</time>
-                                <span class="timeline-company">某军工科技企业</span>
+                                <time class="timeline-date">2026.06 – 至今</time>
+                                <span class="timeline-company">某测控公司</span>
+                            </div>
+                            <div class="timeline-role">C++ / Qt 上位机软件工程师</div>
+                            <ul class="timeline-achievements">
+                                <li>面向振动、声学、动平衡、阶次分析与破片（冲击/速度）测试与分析软件，负责 C++/Qt 上位机开发</li>
+                                <li>国产化跨平台：麒麟 V10 / Win7；C++ · Qt 5.12 · CMake · VS2022</li>
+                                <li>破片测试采集系统 8 天从零交付；动平衡、阶次分析控件的数据接入与显示</li>
+                            </ul>
+                            <div class="tech-tags">
+                                <span class="tech-tag">C++</span>
+                                <span class="tech-tag">Qt</span>
+                                <span class="tech-tag">CMake</span>
+                                <span class="tech-tag">麒麟 V10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-meta">
+                                <time class="timeline-date">2024.09 – 2026.06</time>
+                                <span class="timeline-company">华中科技大学</span>
                             </div>
                             <div class="timeline-role">嵌入式软件工程师</div>
                             <ul class="timeline-achievements">
@@ -239,6 +260,47 @@
             <div class="projects-grid">
                 <article class="project-card">
                     <div class="project-header">
+                        <h3 class="project-name">my-machine · 自造计算机</h3>
+                        <span class="project-role">独立开发</span>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Verilog</span>
+                        <span class="tech-tag">RTL</span>
+                        <span class="tech-tag">FPGA</span>
+                        <span class="tech-tag">C++</span>
+                    </div>
+                    <ul class="project-achievements">
+                        <li>从晶体管 → 门 → 触发器 → CPU → 指令 → 程序，自底向上搭一台自己造的计算机</li>
+                        <li>rtl/cpu.v 126 行、4 状态机、16 条指令；回归 10 项全过；综合 123 LUT / 74.6 MHz</li>
+                        <li>CPU 已「开动」自己造的小车：角度 = 180 − 距离 的闭环控制</li>
+                    </ul>
+                    <div class="project-posts">
+                        <span class="project-posts-label">相关笔记</span>
+                        <a href="/blog/embedded-state-machine/">状态机实战</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-name">mini_harness · 自研 coding agent</h3>
+                        <span class="project-role">作者 · 开源</span>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Agent</span>
+                        <span class="tech-tag">开源</span>
+                    </div>
+                    <ul class="project-achievements">
+                        <li>约 888 行 TypeScript、5 个工具、零运行时依赖、无构建步骤的 coding agent</li>
+                        <li>设计信条：日志是唯一真相 · 沙箱是通道 · 审批显示真实路径 · 类型守不变式</li>
+                        <li>evals 9/9 通过；已开源</li>
+                    </ul>
+                    <div class="project-posts">
+                        <span class="project-posts-label">代码</span>
+                        <a href="https://github.com/CYY24612/mini_harness" target="_blank" rel="noopener noreferrer">github.com/CYY24612/mini_harness</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-header">
                         <h3 class="project-name">高可靠PCIE通信系统</h3>
                         <span class="project-role">主架构师</span>
                     </div>
@@ -317,19 +379,19 @@
             </div>
             <div class="highlights-grid">
                 <div class="highlight-item">
-                    <div class="highlight-icon">🏗️</div>
+                    <div class="highlight-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
                     <div class="highlight-text">从驱动到上位机的全栈开发能力（PCIE/电机/传感器 → Qt/C# 系统）</div>
                 </div>
                 <div class="highlight-item">
-                    <div class="highlight-icon">⚡</div>
+                    <div class="highlight-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                     <div class="highlight-text">10倍级性能优化经验（4Gbps→40Gbps DMA重构）</div>
                 </div>
                 <div class="highlight-item">
-                    <div class="highlight-icon">🧩</div>
+                    <div class="highlight-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
                     <div class="highlight-text">设计模式与可扩展架构实践者（分层抽象、插件化工具）</div>
                 </div>
                 <div class="highlight-item">
-                    <div class="highlight-icon">🔧</div>
+                    <div class="highlight-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
                     <div class="highlight-text">量产级硬件调试经验：原理图/PCB设计 + 示波器调测 + 故障闭环分析</div>
                 </div>
             </div>

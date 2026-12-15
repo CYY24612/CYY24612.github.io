@@ -41,17 +41,6 @@
 <!-- 全屏科技网格(无界) -->
 <div class="page-grid" aria-hidden="true"></div>
 
-<!-- 全屏氛围光(鼠标跟随) -->
-<div class="page-glow" id="pageGlow" aria-hidden="true"></div>
-
-<!-- 加载入场动画 -->
-<div class="site-splash" id="siteSplash" aria-hidden="true">
-    <div class="splash-inner">
-        <div class="splash-logo">CYY<span class="brand-dot">.</span></div>
-        <div class="splash-bar"><div class="splash-bar-fill" id="splashBar"></div></div>
-    </div>
-</div>
-
 <!-- 顶部滚动进度条 -->
 <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="progressBar"></div></div>
 
@@ -59,9 +48,8 @@
 <header class="site-nav" id="siteNav">
     <a class="brand" href="/">CYY<span class="brand-dot">.</span></a>
     <nav class="nav-links" id="navLinks" aria-label="页面导航">
-        <a class="nav-link" href="/blog/">博客</a>
         <a class="nav-link" href="/about/">关于我</a>
-        <a class="nav-link active" href="/">主页</a>
+        <a class="nav-link" href="/blog/">博客</a>
     </nav>
     <div class="nav-actions">
         <a class="nav-icon" href="https://github.com/CYY24612" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -99,7 +87,7 @@
                     <p class="hero-sub">构建高可靠、可扩展的智能系统<br>软硬件协同设计 · 高性能通信系统</p>
                     <p class="hero-focus-line">
                         <svg class="focus-dot" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>
-                        <span>当前聚焦：嵌入式高性能通信（PCIe/DMA）与可维护的 C/C++ 架构</span>
+                        <span>当前聚焦：测控软件（振动 · 声学 · 动平衡）的 C++/Qt 上位机 · 自造系统（CPU / coding agent）</span>
                     </p>
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="/blog/"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> 阅读博客</a>
@@ -113,10 +101,39 @@
             </div>
         </section>
 
+        <!-- 现在在做什么 -->
+        <section class="content-section" id="now">
+            <div class="section-head">
+                <span class="section-index">01</span>
+                <h2 class="section-title">现在在做什么</h2>
+                <span class="section-en">NOW</span>
+            </div>
+            <div class="now-grid">
+                <article class="now-card">
+                    <span class="now-kicker">个人项目</span>
+                    <h3 class="now-title">my-machine · 自造计算机</h3>
+                    <p class="now-desc">从晶体管、门、触发器搭到 CPU 与指令——一台我自己造的计算机，开着一台我自己造的机器。</p>
+                    <a class="now-link" href="/about/#projects">查看项目 →</a>
+                </article>
+                <article class="now-card">
+                    <span class="now-kicker">开源</span>
+                    <h3 class="now-title">mini_harness · 自写 coding agent</h3>
+                    <p class="now-desc">888 行 TypeScript、5 个工具、零运行时依赖——自己写的 coding agent，已开源。</p>
+                    <a class="now-link" href="https://github.com/CYY24612/mini_harness" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                </article>
+                <article class="now-card">
+                    <span class="now-kicker">日常工作</span>
+                    <h3 class="now-title">测控软件 · C++/Qt 上位机</h3>
+                    <p class="now-desc">振动 · 声学 · 动平衡 · 阶次分析 · 破片测试与分析软件；麒麟 V10 / Win7 跨平台。</p>
+                    <a class="now-link" href="/about/#experience">工作经历 →</a>
+                </article>
+            </div>
+        </section>
+
         <!-- 精选文章 -->
         <section class="content-section" id="latest">
             <div class="section-head">
-                <span class="section-index">01</span>
+                <span class="section-index">02</span>
                 <h2 class="section-title">精选文章</h2>
                 <span class="section-en">FEATURED</span>
                 <a class="section-more" href="/blog/">全部文章 →</a>

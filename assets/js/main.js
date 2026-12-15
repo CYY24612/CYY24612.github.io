@@ -113,7 +113,7 @@ function initAccentSwitcher() {
 // ============================================
 function initScrollSpy() {
     const progressBar = document.getElementById('progressBar');
-    const sections = ['latest', 'intro', 'experience', 'projects', 'skills', 'highlights', 'contact'];
+    const sections = ['now', 'latest', 'intro', 'experience', 'projects', 'skills', 'highlights', 'contact'];
 
     // 页面滚动进度
     function updateProgress() {
@@ -197,30 +197,6 @@ function initNavScroll() {
         }
     }, { passive: true });
     update();
-}
-
-// ============================================
-// 3.5 全屏氛围光(鼠标跟随, 无界)
-// ============================================
-function initHeroGlow() {
-    const glow = document.getElementById('pageGlow');
-    if (!glow) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return; // 触屏不跟随
-
-    let tx = 0.5, ty = 0.5, cx = 0.5, cy = 0.5, raf = null;
-
-    const tick = () => {
-        cx += (tx - cx) * 0.06;
-        cy += (ty - cy) * 0.06;
-        glow.style.transform = 'translate(calc(-50% + ' + ((cx - 0.5) * 36) + 'vw), calc(-50% + ' + ((cy - 0.5) * 36) + 'vh))';
-        raf = null;
-    };
-
-    document.addEventListener('mousemove', (e) => {
-        tx = e.clientX / window.innerWidth;
-        ty = e.clientY / window.innerHeight;
-        if (!raf) raf = requestAnimationFrame(tick);
-    });
 }
 
 // ============================================
@@ -346,10 +322,12 @@ function initBlogPreview() {
         })
         .then(data => {
             const all = data.posts || [];
-            // 精选(护城河)文章优先, 按日期倒序; 不足 3 篇时用最新文章补齐
-            const featured = all.filter(p => p.featured).slice(0, 3);
-            const backup = all.filter(p => !p.featured);
-            const posts = featured.length >= 3 ? featured : featured.concat(backup).slice(0, 3);
+            // 首页精选 = 手动优先的护城河系列(PCIe 三篇); 缺位时用 featured 按日期补齐
+            const HOMEPAGE_PINNED = ['pcie-architecture-overview', 'pcie-data-link-layer', 'pcie-transaction-layer'];
+            const pinned = HOMEPAGE_PINNED.map(slug => all.find(p => p.slug === slug)).filter(Boolean);
+            const featured = all.filter(p => p.featured && !pinned.includes(p));
+            const backup = all.filter(p => !p.featured && !pinned.includes(p));
+            const posts = pinned.concat(featured, backup).slice(0, 3);
             if (!posts.length) throw new Error('no posts');
             // 渐变封面: 按顺序取一组预置渐变
             const COVERS = [
@@ -449,7 +427,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollSpy();
     initSplash();
     initNavScroll();
-    initHeroGlow();
     initCountUp();
     initNavBurger();
     initAnimations();

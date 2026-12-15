@@ -305,7 +305,7 @@ ul { list-style: none; }
         linear-gradient(to right, var(--border) 1px, transparent 1px),
         linear-gradient(to bottom, var(--border) 1px, transparent 1px);
     background-size: 44px 44px;
-    opacity: 0.4;
+    opacity: 0.25;
     -webkit-mask-image: radial-gradient(ellipse 130% 100% at 50% 38%, black 25%, transparent 72%);
     mask-image: radial-gradient(ellipse 130% 100% at 50% 38%, black 25%, transparent 72%);
 }
@@ -393,7 +393,6 @@ body.is-loaded .hero-text > * { opacity: 1; transform: translateY(0); }
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: hero-shimmer 9s var(--ease) infinite;
 }
 @keyframes hero-shimmer {
     0%, 100% { background-position: 0% 50%; }
@@ -650,7 +649,7 @@ body.is-loaded .hero-scroll { opacity: 1; }
 
 .hero-avatar {
     width: 168px; height: 168px;
-    border-radius: 24px;
+    border-radius: 50%;
     overflow: hidden;
     border: 1px solid var(--accent-border);
     box-shadow: 0 0 0 6px var(--bg-card), 0 0 40px var(--accent-bg);
@@ -968,6 +967,43 @@ a.blog-tag:hover {
     margin-top: 28px;
 }
 
+/* ---------- 现在在做什么 ---------- */
+.now-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.now-card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    transition: border-color var(--dur) var(--ease),
+                transform var(--dur-slow) var(--ease);
+}
+.now-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-3px);
+}
+.now-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem; color: var(--accent);
+    letter-spacing: 0.08em;
+}
+.now-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 700; line-height: 1.35;
+}
+.now-desc {
+    font-size: 0.875rem; color: var(--text-2); line-height: 1.65;
+}
+.now-link {
+    margin-top: auto; padding-top: 4px;
+    font-size: 0.82rem; color: var(--accent);
+}
+.now-link:hover { text-decoration: underline; }
+
 /* ---------- 亮点网格 ---------- */
 .highlights-grid {
     display: grid;
@@ -983,7 +1019,8 @@ a.blog-tag:hover {
     transition: border-color var(--dur) var(--ease);
 }
 .highlight-item:hover { border-color: var(--accent-border); }
-.highlight-icon { font-size: 1.2rem; line-height: 1.4; }
+.highlight-icon { font-size: 1.2rem; line-height: 1.4; display: flex; align-items: center; }
+.highlight-icon .icon-svg { width: 22px; height: 22px; color: var(--accent); }
 .highlight-text { font-size: 0.875rem; color: var(--text-2); line-height: 1.6; }
 
 /* ---------- 技能面板内的列表 ---------- */
@@ -1116,7 +1153,7 @@ a.blog-tag:hover {
     .intro-grid { grid-template-columns: 1fr; gap: 24px; }
     .intro-stats { grid-template-columns: repeat(2, 1fr); }
 
-    .projects-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid, .blog-grid, .now-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ---------- 响应式: 移动端 ---------- */
@@ -1151,7 +1188,7 @@ a.blog-tag:hover {
     .content-section { padding: 48px 0; }
 
     .side-panel { grid-template-columns: 1fr; }
-    .projects-grid, .blog-grid { grid-template-columns: 1fr; }
+    .projects-grid, .blog-grid, .now-grid { grid-template-columns: 1fr; }
     .highlights-grid { grid-template-columns: 1fr; }
 
     .blog-cover { height: 92px; }
