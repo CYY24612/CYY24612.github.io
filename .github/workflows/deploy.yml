@@ -10,6 +10,10 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,6 +41,16 @@ jobs:
         with:
           path: '.'        # 如果你的静态文件在根目录，就写 '.'
 
+  # deploy 必须是单独的 job：同一 job 里 upload 之后立刻 deploy，会撞上
+  # GitHub artifact 列表的索引延迟（actions/deploy-pages#451），查不到刚上传的
+  # github-pages artifact。拆成两个 job 后，列表就绪再部署。
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
